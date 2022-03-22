@@ -1,4 +1,4 @@
-### Functions | Detailed Description
+#### adjust_deltas_batch
 
 ```c
 static void adjust_deltas_batch(network_t* net ) [inline, static]
