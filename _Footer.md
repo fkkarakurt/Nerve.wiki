@@ -1,0 +1,1 @@
+Fatih Küçükkarakurt - 2022
