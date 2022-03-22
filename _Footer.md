@@ -3,4 +3,4 @@
 <a href="https://dev.to/fkkarakurt" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/devto.svg" alt="fkkarakurt" height="30" width="40" /></a>
 <a href="https://linkedin.com/in/fkkarakurt" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="fkkarakurt" height="30" width="40" /></a>
 
-**Fatih Küçükkarakurt - 2022**
+**[Fatih Küçükkarakurt](mailto:fatihkucukkarakurt@gmail.com) - 2022**
