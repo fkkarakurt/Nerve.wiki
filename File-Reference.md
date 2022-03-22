@@ -12,6 +12,7 @@ _net_ 	Pointer to a neural network.
 
 ***
 
+#### adjust_weights_batch
 
 ```c
 static void adjust_weights_batch(network_t* net) [inline, static]
@@ -26,6 +27,7 @@ _net_ 	Pointer to a neural network.
 
 ***
 
+#### allocate_layer
 
 
 ```c
@@ -43,6 +45,8 @@ Allocate memory for a list of no_of_neuron + 1 neurons in the specified layer. T
 
 ***
 
+#### allocate_weights
+
 
 ```c
 static void allocate_weights(layer_t* lower, layer_t* upper) [static]
@@ -57,6 +61,8 @@ Allocate memory for the weights connecting two layers of a neural network. The n
 
 
 ***
+
+#### net_add_neurons
 
 ```c
 void net_add_neurons(network_t* net,
@@ -79,6 +85,8 @@ Add neurons to a network.
 
 ***
 
+#### net_allocate
+
 ```c
 network_t* net_allocate(int no_of_layers,
  	                ...
@@ -100,6 +108,7 @@ Allocate memory for a neural network with no_of_layer layers, including the inpu
 
 ***
 
+#### net_allocate_l
 
 ```c
 network_t* net_allocate_l(int no_of_layers,
@@ -122,6 +131,8 @@ Allocate memory for a neural network with no_of_layer layers, including the inpu
 
 ***
 
+#### net_begin_batch
+
 ```c
 void net_begin_batch(network_t* net)
 ```
@@ -135,6 +146,8 @@ Note that batch training does not care about momentum.
 
 
 ***
+
+#### net_bload
 
 ```c
 network_t* net_bload(const char* filename) 	
@@ -151,6 +164,8 @@ Pointer to the read neural network on success, NULL on failure.
 
 
 ***
+
+#### net_bsave
 
 ```c
 int net_bsave(const char* filename,
@@ -173,6 +188,8 @@ Write a binary representation of a neural network to a file. Note that the resul
 
 ***
 
+#### net_compute
+
 ```c
 void net_compute(network_t* net,
                  const float* input,
@@ -190,6 +207,8 @@ Compute outputs of a network for given inputs.
 Compute outputs of a neural network for given inputs by forward propagating the inputs through the layers. If output is non-NULL, the outputs are copied to output (otherwise they are only stored internally in the network). Note that the outputs of the neural network will always lie in the interval (0,1); the caller will have to rescale them if neccesary.
 
 ***
+
+#### net_compute_output_error
 
 ```c
 float net_compute_output_error(network_t* net,
@@ -213,6 +232,8 @@ Before calling this routine, net_compute() should have been called to compute th
 
 ***
 
+#### net_copy
+
 ```c
 network_t* net_copy(const network_t* net) 	
 ```
@@ -229,6 +250,8 @@ Pointer to a copy of the neural network.
 
 ***
 
+#### net_end_batch
+
 
 ```c
 void net_end_batch(network_t* net)
@@ -243,6 +266,8 @@ _net_ 	Pointer to a neural network.
 Adjust the weights in the neural network according to the average delta of all patterns in the batch.
 
 ***
+
+#### net_fbprint
 
 ```c
 int net_fbprint(FILE* file,
@@ -264,6 +289,8 @@ Write a binary representation of a neural network to a file. Note that the resul
 
 ***
 
+#### net_fbscan
+
 ```c
 network_t* net_fbscan(FILE* file) 	
 ```
@@ -278,6 +305,8 @@ _file_ 	Pointer to a file descriptor.
 Pointer to the read neural network on success, NULL on failure.
 
 ***
+
+#### net_fprint
 
 ```c
 int net_fprint(FILE* file,
@@ -297,6 +326,8 @@ Write a network to a file.
 
 ***
 
+#### net_free
+
 ```c
 void net_free(network_t* net)
 ```
@@ -307,6 +338,8 @@ Free memory allocated for a network.
 _net_ 	Pointer to a neural network.
 
 ***
+
+#### net_fscan
 
 ```c
 network_t* net_fscan(FILE* file) 	
@@ -322,6 +355,8 @@ _file_ 	Pointer to a file descriptor.
 Pointer to the read neural network on success, NULL on failure.
 
 ***
+
+#### net_get_bias
 
 ```c
 float net_get_bias(const network_t* net,
@@ -345,6 +380,8 @@ Bias weight of the neuron numbered nu in the layer numbered l.
 
 ***
 
+#### net_get_learning_rate
+
 ```c
 float net_get_learning_rate(const network_t* net)
 ```
@@ -359,6 +396,8 @@ _net_ 	Pointer to a neural network.
 Learning rate of the neural work.
 
 ***
+
+#### net_get_momentum
 
 ```c
 float net_get_momentum(const network_t* net) 	
@@ -375,6 +414,8 @@ Momentum of the neural work.
 
 ***
 
+#### net_get_no_of_inputs
+
 ```c
 int net_get_no_of_inputs(const network_t* net) 	
 ```
@@ -390,6 +431,8 @@ Number of neurons in the input layer of the neural network.
 
 ***
 
+#### net_get_no_of_layers
+
 ```c
 int net_get_no_of_layers(const network_t* net)
 ```
@@ -404,6 +447,8 @@ _net_ 	Pointer to a neural network.
 Number of layers, including the input and output layers, of the neural network.
 
 ***
+
+#### net_get_no_of_outputs
 
 ```c
 int net_get_no_of_outputs(const network_t* net)
@@ -421,6 +466,8 @@ Number of neurons in the output layer of the neural network.
 
 ***
 
+#### net_get_no_of_weights
+
 ```c
 int net_get_no_of_weights(const network_t* net)
 ```
@@ -435,6 +482,8 @@ _net_ 	Pointer to a neural network.
 The total number of weights in the neural network.
 
 ***
+
+#### net_get_output_error
 
 ```c
 float net_get_output_error(const network_t* net) 
@@ -452,6 +501,8 @@ Output error of the neural network.
 Before calling this routine, net_compute() and net_compute_output_error() should have been called to compute outputs for given inputs and to acually compute the output error. This routine merely returns the output error (which is stored internally in the neural network).
 
 ***
+
+#### net_get_weight
 
 ```c
 float net_get_weight(const network_t* net,
@@ -475,6 +526,8 @@ Weight connecting the neuron numbered nl in the layer numbered l with the neuron
 
 ***
 
+#### net_jolt
+
 ```c
 void net_jolt(network_t* net,
               float factor,
@@ -493,6 +546,8 @@ All weights in the neural network that are in absolute value smaller than range 
 
 ***
 
+### net_load
+
 ```c
 network_t* net_load(const char* filename)
 ```
@@ -507,6 +562,8 @@ _filename_ 	Pointer to name of file to read from.
 Pointer to the read neural network on success, NULL on failure.
 
 ***
+
+#### net_overwrite
 
 ```c
 void net_overwrite(network_t* dest,
@@ -525,6 +582,8 @@ The neural network dest becomes a copy of the neural network src. Note that dest
 
 ***
 
+#### net_print
+
 ```c
 int net_print(const network_t* net)
 ```
@@ -539,6 +598,8 @@ _net_ 	Pointer to a neural network.
 0 on success, a negative number on failure.
 
 ***
+
+#### net_randomize
 
 ```c
 void net_randomize(network_t* net,
@@ -556,6 +617,8 @@ Assign random values to all weights in the network.
 All weights in the neural network are assigned a random value from the interval [-range,range].
 
 ***
+
+#### net_remove_neurons
 
 ```c
 void net_remove_neurons(network_t* net,
@@ -575,6 +638,8 @@ Remove neurons from a network.
 
 ***
 
+#### net_reset_deltas
+
 ```c
 void net_reset_deltas(network_t* net)
 ```
@@ -586,6 +651,8 @@ Set deltas of the network to 0.
 _net_ 	Pointer to neural network.
 
 ***
+
+#### net_save
 
 ```c
 int net_save(const char* filename,
@@ -605,6 +672,8 @@ Write a network to a file.
 0 on success, a negative number on failure.
 
 ***
+
+#### net_set_bias
 
 ```c
 void net_set_bias(network_t* net,
@@ -626,6 +695,8 @@ Retrieve a bias weight of a network.
 
 ***
 
+#### net_set_learning_rate
+
 ```c
 void net_set_learning_rate(network_t* net,
                            float learning_rate
@@ -641,6 +712,8 @@ Change the learning rate of a network.
 
 ***
 
+#### net_set_momentum
+
 ```c
 void net_set_momentum(network_t* net,
                       float momentum
@@ -654,6 +727,8 @@ Change the momentum of a network.
 * _momentum_	Floating point number.
 
 ***
+
+#### net_set_weight
 
 ```c
 void net_set_weight(network_t* net,
@@ -675,6 +750,8 @@ Set a weight of a network.
 
 ***
 
+#### net_train
+
 ```c
 void net_train(network_t* net) 	
 ```
@@ -689,6 +766,8 @@ Before calling this routine, net_compute() and net_compute_output_error() should
 
 ***
 
+#### net_train_batch
+
 ```c
 void net_train_batch(network_t* net)
 ```
@@ -702,6 +781,8 @@ Before calling this routine, net_begin_batch() should have been called (at the s
 
 ***
 
+#### net_use_bias
+
 ```c
 void net_use_bias(network_t* net,
                   int flag
@@ -714,10 +795,3 @@ Enable or disable use of bias.
 
 * _net_ 	Pointer to neural network.
 * _flag_ 	Boolean. Disable use of bias if flag is zero; enable otherwise. By default, bias is enabled.
-
-
-
-
-
-
-
