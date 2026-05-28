@@ -1,5 +1,7 @@
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://linkedin.com/in/fkkarakurt" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="fkkarakurt" height="30" width="40" /></a>
+---
 
-**[Fatih Küçükkarakurt](mailto:fatihkucukkarakurt@gmail.com) - 2023**
+[[Home]] · [[Getting Started]] · [[Core API]] · [[Easy API]] · [[Algorithms]]
+
+[Repository](https://github.com/fkkarakurt/nerve) · [Issues](https://github.com/fkkarakurt/nerve/issues) · [License: GPL-3.0](https://github.com/fkkarakurt/nerve/blob/main/LICENSE)
+
+*Copyright (C) 2026 Fatih Küçükkarakurt — Nerve is a zero-dependency neural network library in pure C.*
